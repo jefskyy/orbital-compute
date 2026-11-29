@@ -1,0 +1,218 @@
+{
+  "status": "unverified-seeds",
+  "cpus": [
+    {
+      "id": "cpu-micro",
+      "ratedW": 100.0,
+      "joulesPerToken": 5.0,
+      "massKg": 1.0,
+      "capacityJPerK": 900.0,
+      "priceCredits": 300.0,
+      "footprintCells": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": "cpu-standard",
+      "ratedW": 250.0,
+      "joulesPerToken": 4.0,
+      "massKg": 2.0,
+      "capacityJPerK": 1800.0,
+      "priceCredits": 650.0,
+      "footprintCells": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "cpu-high-performance",
+      "ratedW": 500.0,
+      "joulesPerToken": 3.0,
+      "massKg": 3.5,
+      "capacityJPerK": 3150.0,
+      "priceCredits": 1300.0,
+      "footprintCells": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "cpu-enterprise",
+      "ratedW": 1000.0,
+      "joulesPerToken": 2.5,
+      "massKg": 6.0,
+      "capacityJPerK": 5400.0,
+      "priceCredits": 2600.0,
+      "footprintCells": [
+        3,
+        2
+      ]
+    }
+  ],
+  "radiators": [
+    {
+      "id": "radiator-compact",
+      "totalAreaM2": 0.25,
+      "massKg": 0.75,
+      "capacityJPerK": 675.0,
+      "priceCredits": 120.0,
+      "footprintCells": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": "radiator-standard",
+      "totalAreaM2": 0.5,
+      "massKg": 1.5,
+      "capacityJPerK": 1350.0,
+      "priceCredits": 220.0,
+      "footprintCells": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "radiator-extended",
+      "totalAreaM2": 1.0,
+      "massKg": 3.0,
+      "capacityJPerK": 2700.0,
+      "priceCredits": 400.0,
+      "footprintCells": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": "radiator-premium",
+      "totalAreaM2": 2.0,
+      "massKg": 6.0,
+      "capacityJPerK": 5400.0,
+      "priceCredits": 750.0,
+      "footprintCells": [
+        2,
+        4
+      ]
+    }
+  ],
+  "coatings": [
+    {
+      "id": "bare",
+      "solarAbsorptivity": 0.1,
+      "irEmissivity": 0.05,
+      "creditsPerM2": 0
+    },
+    {
+      "id": "black",
+      "solarAbsorptivity": 0.95,
+      "irEmissivity": 0.9,
+      "creditsPerM2": 20
+    },
+    {
+      "id": "white",
+      "solarAbsorptivity": 0.2,
+      "irEmissivity": 0.9,
+      "creditsPerM2": 60
+    },
+    {
+      "id": "selective",
+      "solarAbsorptivity": 0.08,
+      "irEmissivity": 0.85,
+      "creditsPerM2": 130
+    }
+  ],
+  "links": [
+    {
+      "id": "aluminum",
+      "referenceLengthM": 0.25,
+      "referenceWPerK": 5,
+      "kgPerSegment": 0.1,
+      "creditsPerSegment": 20
+    },
+    {
+      "id": "copper",
+      "referenceLengthM": 0.25,
+      "referenceWPerK": 15,
+      "kgPerSegment": 0.2,
+      "creditsPerSegment": 45
+    },
+    {
+      "id": "heat-pipe",
+      "referenceLengthM": 0.25,
+      "referenceWPerK": 50,
+      "kgPerSegment": 0.25,
+      "creditsPerSegment": 90
+    },
+    {
+      "id": "advanced",
+      "referenceLengthM": 0.25,
+      "referenceWPerK": 100,
+      "kgPerSegment": 0.4,
+      "creditsPerSegment": 170
+    }
+  ],
+  "otherParts": [
+    {
+      "id": "frame",
+      "kgPerCell": 0.25,
+      "creditsPerCell": 15
+    },
+    {
+      "id": "core",
+      "massKg": 2,
+      "priceCredits": 0
+    },
+    {
+      "id": "sensible",
+      "massKg": 2,
+      "cpJPerKgK": 900,
+      "priceCredits": 180,
+      "footprintCells": [
+        2,
+        1
+      ]
+    },
+    {
+      "id": "high-capacity",
+      "massKg": 4,
+      "cpJPerKgK": 1500,
+      "priceCredits": 350,
+      "footprintCells": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "pcm",
+      "activeMassKg": 3,
+      "solidCpJPerKgK": 2000,
+      "liquidCpJPerKgK": 2200,
+      "meltK": 333.15,
+      "latentJPerKg": 180000,
+      "priceCredits": 600,
+      "footprintCells": [
+        2,
+        2
+      ]
+    },
+    {
+      "id": "shield",
+      "massKg": 1,
+      "capacityJPerK": 900,
+      "totalAreaM2": 0.5,
+      "solarAbsorptivity": 0.08,
+      "irEmissivity": 0.8,
+      "priceCredits": 180,
+      "footprintCells": [
+        1,
+        3
+      ]
+    },
+    {
+      "id": "articulation",
+      "massKg": 0.5,
+      "priceCredits": 120
+    }
+  ]
+}

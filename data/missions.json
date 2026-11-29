@@ -1,0 +1,89 @@
+{
+  "status": "unverified-seeds",
+  "missions": [
+    {
+      "id": 0,
+      "name": "Training Bay",
+      "profileDescription": "guided darkness then sunlight",
+      "activeS": 900,
+      "realActiveS": 45,
+      "capW": 100,
+      "targetTokens": null,
+      "grantCredits": 0,
+      "massCapKg": 12,
+      "initialK": 293.15
+    },
+    {
+      "id": 1,
+      "name": "First Light",
+      "profileDescription": "darkness, demand 20/s",
+      "activeS": 3600,
+      "realActiveS": 120,
+      "capW": 100,
+      "targetTokens": 35000,
+      "grantCredits": 700,
+      "massCapKg": 12,
+      "initialK": 293.15
+    },
+    {
+      "id": 2,
+      "name": "Solar Assault",
+      "profileDescription": "continuous sunlight, demand 65/s",
+      "activeS": 3600,
+      "realActiveS": 120,
+      "capW": 250,
+      "targetTokens": 100000,
+      "grantCredits": 900,
+      "massCapKg": 20,
+      "initialK": 293.15
+    },
+    {
+      "id": 3,
+      "name": "Orbital Rhythm",
+      "profileDescription": "two 90-min cycles, 55 min sun then 35 eclipse, demand 170/s",
+      "activeS": 10800,
+      "realActiveS": 150,
+      "capW": 500,
+      "targetTokens": 700000,
+      "grantCredits": 1400,
+      "massCapKg": 32,
+      "initialK": 293.15
+    },
+    {
+      "id": 4,
+      "name": "Scale Up",
+      "profileDescription": "two cycles, demand 300/s",
+      "activeS": 10800,
+      "realActiveS": 150,
+      "capW": 1000,
+      "targetTokens": 1400000,
+      "grantCredits": 2000,
+      "massCapKg": 48,
+      "initialK": 293.15
+    },
+    {
+      "id": 5,
+      "name": "Peak Demand",
+      "profileDescription": "two cycles; demand 100/s base, 450/s for 15 min centered in each sun period",
+      "activeS": 10800,
+      "realActiveS": 150,
+      "capW": 1500,
+      "targetTokens": 1000000,
+      "grantCredits": 2400,
+      "massCapKg": 60,
+      "initialK": 293.15
+    },
+    {
+      "id": 6,
+      "name": "Orbital Enterprise",
+      "profileDescription": "three cycles, demand 650/s, disclosed sun direction profile",
+      "activeS": 16200,
+      "realActiveS": 180,
+      "capW": 2500,
+      "targetTokens": 4500000,
+      "grantCredits": 3500,
+      "massCapKg": 80,
+      "initialK": 293.15
+    }
+  ]
+}

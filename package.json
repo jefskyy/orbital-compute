@@ -1,0 +1,21 @@
+{
+  "name": "orbital-compute",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^24.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/unit/*.test.mjs tests/integration/*.test.mjs",
+    "build": "node scripts/build.mjs",
+    "test:e2e": "npm run build && node --test tests/e2e/*.test.mjs",
+    "verify": "npm run typecheck && npm test && npm run test:e2e"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright-core": "1.65.1",
+    "typescript": "5.9.3"
+  }
+}
