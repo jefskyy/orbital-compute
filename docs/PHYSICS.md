@@ -19,3 +19,23 @@ Use prescribed visibility, fixed geometry and isolated sources. At constant P wi
 Use E relative to solid material at Tref. For the seeded PCM let Es = m cp,solid (Tm − Tref) and El = Es + mL. Below Es invert with solid cp. Across [Es, El] use Tm and fraction (E − Es)/(mL). Above El use Tm + (E − El)/(m cp,liquid). Negative relative enthalpy can be physical; temperatures must remain positive. Track thermal protection and sampled output on the same simulated timebase as heat generation.
 
 For a whole craft the signed residual in J is ΔEstored − (Egenerated + Eabsorbed + Ebackground − Eemitted). At each node also include net incoming conduction. Reflected and incident solar power remain separately reportable optical rates. Only absorbed solar enters storage.
+
+## P1 kernel and measured benchmarks
+
+Compile a resolved ThermalGraph once with `compileGraph`. Supply every face normal and the prescribed sun direction in the same coordinate frame. For each forcing interval supply a nonnegative generated heat rate for every node (zero for an idle source with no dissipation), and a visible fraction for every face. Use the actual idle watts if hardware dissipates idle power. Illumination multiplies incident solar radiation only. The caller supplies the visibility and posed normals.
+
+Use `advanceThermal(compiled, initial, intervals, options)` with strictly increasing absolute interval end times in simulated seconds. Each interval holds a single forcing including its right-end quadrature evaluation; the next interval starts with its own forcing. The result contains a new keyed energy state, per-node ledgers with signed incoming conduction, a system ledger, and step diagnostics. Use `materialLaw` to initialize or invert node energies. At exactly Tm, initialization accepts a fraction, defaulting to solid. For instantaneous optical and routed rates use `graphRates(compiled, energies, prescribe(compiled, forcing))` with energies in compiled node order.
+
+The Euler predictor and Heun corrector advance energy. Their difference divided by the smaller sensible capacity estimates local error in equivalent K, including on the plateau. The default maximum step is 1 s and default local tolerance is 0.01 K. Both stages enforce a step bound of 0.5 Cmin/(ΣG + 4ΣεσAT³) on each node with a positive denominator. A failed stage temperature check, stability check or error test subdivides the step. A crossed phase endpoint shortens the trial by interpolating in energy and reevaluating its rates. Endpoints within floating-point resolution can be crossed without changing stored energy by hand. External event times bound every step. Accumulate constant source and background terms exactly over the step, and emitted and conductive rates by trapezoidal quadrature. Unrepresentable progress, nonfinite rates and the one-million-trial budget per call produce errors rather than a partial result.
+
+Run `npm test` to reproduce the numerical assertions and printed diagnostics. All figures below use simulated time.
+
+| Fixture | Observed error |
+|---|---:|
+| Isolated 150 W pulse lasting 10.25 s | 0 J energy residual |
+| Two bodies (100 and 300 J/K, 5 W/K), one decay time | 0.001217 K maximum temperature error, 0 J system residual |
+| 1,800 s dark and sunlit equilibria, max across both | < 8.3 × 10⁻¹⁰ K equilibrium error, < 6.9 × 10⁻¹⁰ J absolute residual |
+| Radiating PCM, independent quadrature for 298→302→298 K | 1.24 × 10⁻⁵ J hot endpoint error magnitude, 6.06 × 10⁻⁶ J cycle error magnitude |
+| Forced CPU–radiator transient, 60 samples over 300 s, halved maximum step and tolerance | 0.001248 K maximum sampled difference, < 8.0 × 10⁻¹³ J maximum interval system residual |
+
+These tests cover an explicitly prescribed thermal problem. Maximum-size graph performance, resolved spacecraft shadows and token convergence on real missions have their own later gates.
