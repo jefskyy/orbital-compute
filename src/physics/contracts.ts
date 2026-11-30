@@ -22,7 +22,7 @@ export interface ConductiveConnection {
 export interface RadiationSurface {
   readonly id: string
   readonly nodeId: string
-  readonly segmentM: readonly [Vec2, Vec2] // component-local plan view
+  readonly segmentM: readonly [Vec2, Vec2] // plan view: catalog-local before assembly, spacecraft frame in compiled graph
   readonly outwardUnitNormal: Vec2
   readonly depthM: number
   readonly areaM2: number // this face only
