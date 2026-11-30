@@ -1,3 +1,5 @@
+import { reviewFlight } from './flight.ts'
+import { firstLight, allowedLinks, allowedParts, starterStock } from '../game/first-light.ts'
 import {inspectDesign} from '../construction/assembly.ts'
 import {catalog,links,offsets} from '../construction/catalog.ts'
 import {add,adjacent,columns,inside,key,pose,rows} from '../construction/geometry.ts'
@@ -19,18 +21,21 @@ button:focus-visible,select:focus-visible{outline:3px solid #f6be00;outline-offs
 .grid .part{background:#344b5a}.grid .lane{background:#28474b;color:#b4e6eb}.grid .ghost{outline:2px dashed #f6be00;outline-offset:-3px}
 .grid .cursor{box-shadow:inset 0 0 0 2px #e9eff2}.grid .draft{background:#71420f}
 .ledger{font-variant-numeric:tabular-nums}output{display:block;margin:.6rem 0}p{margin:.55rem 0}
-</style><header><h1>Assembly bay</h1><strong>Orbital Compute</strong></header>
+[hidden]{display:none!important}.mission progress{width:100%;accent-color:#f76902}.mission canvas{max-width:100%;background:#0b141c;border:1px solid #53616c}.instruments{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,20rem),1fr));gap:1rem}.mission dl{display:grid;grid-template-columns:max-content auto;gap:.55rem 1rem}.mission dd{margin:0;font-variant-numeric:tabular-nums}.readings{overflow:auto}th,td{padding:.5rem;text-align:left;border-bottom:1px solid #465663}.mission h2{font-size:1.1rem}.mission button,#review{padding:.5rem .9rem}#review,#deploy{background:#ff9d4c;color:#14212a;border:0;font-weight:bold}.deploy-progress{max-width:24rem}@media(prefers-reduced-motion:reduce){.deploy-progress{visibility:hidden}}
+</style><section id="assembly"><header><h1>Assembly bay</h1><strong>Orbital Compute</strong></header>
+<h2>First Light</h2><p>Produce ${firstLight.targetTokens.toLocaleString('en-US')} useful tokens in darkness. You have 60 simulated minutes (2 minutes of active play), a 100 W power cap and a 12 kg mass limit.</p>
+<p>Your supplied spacecraft is ready to fly. Keep it or revise it with your 700-credit grant.</p>
+<button id="review">Review spacecraft</button>
 <div class="controls"><label for="tool">Tool</label> <select id="tool"><option value="place">Place or move part</option><option value="route">Draw thermal route</option><option value="store">Store part</option><option value="unroute">Remove route</option></select>
 <label for="hardware">Hardware</label> <select id="hardware"></select><button id="drag" draggable="true">Drag part</button><button id="turn">Rotate 90°</button>
 <label for="link">Link</label> <select id="link"></select><button id="cancel">Cancel</button><button id="undo">Undo</button><button id="redo">Redo</button></div>
 <p>Click a cell or use arrow keys and Enter. R rotates a part. Escape cancels. To route, select a part cell, trace adjacent cells, then select the destination port cell.</p>
 <div class="ledger" id="ledger"></div><div class="board"><div class="grid" role="group" aria-label="Assembly grid"></div></div>
-<output id="feedback" aria-live="polite"></output><p id="inspect"></p><p id="validation"></p><div id="routes" aria-label="Installed routes"></div>`
+<output id="feedback" aria-live="polite"></output><p id="inspect"></p><p id="validation"></p><div id="routes" aria-label="Installed routes"></div></section>`
 const byId = <T extends HTMLElement>(id:string) => document.getElementById(id) as T
 const board = main.querySelector<HTMLElement>('.grid')!
 const hardware = byId<HTMLSelectElement>('hardware'), tool = byId<HTMLSelectElement>('tool'), link = byId<HTMLSelectElement>('link')
-const editor = new AssemblyEditor({design:{components:[placedPart('core','core',[8,6])],routes:[]},
-  credits:1800,storedParts:[],spareSegments:{}})
+const editor = new AssemblyEditor(starterStock())
 let cursor: Cell = [8,6], rotation: ComponentInstance['rotationDeg'] = 0, serial = 1
 let path: Cell[] = []
 let message = ''
@@ -42,11 +47,11 @@ overlay.setAttribute('aria-hidden','true')
 board.append(overlay)
 const cells: HTMLButtonElement[] = []
 const cellButton = ([x,y]: Cell) => cells[y*columns+x]!
-for (const id of links.keys()) link.add(new Option(id,id))
+for (const id of links.keys()) if (allowedLinks.has(id)) link.add(new Option(id,id))
 function options() {
   const selected = hardware.value
   hardware.replaceChildren()
-  for (const [id,p] of catalog) if (id!=='core') hardware.add(new Option(id+' · '+p.priceCredits+' cr','buy:'+id))
+  for (const [id,p] of catalog) if (id!=='core' && allowedParts.has(id)) hardware.add(new Option(id+' · '+p.priceCredits+' cr','buy:'+id))
   for (const p of editor.current.storedParts) hardware.add(new Option('Inventory · '+p.instanceId,'owned:'+p.instanceId))
   for (const p of editor.current.design.components) hardware.add(new Option('Move · '+p.instanceId,'owned:'+p.instanceId))
   if (Array.from(hardware.options).some(o => o.value===selected)) hardware.value=selected
@@ -60,7 +65,7 @@ function selection() {
 }
 function render() {
   const stock = editor.current
-  report = inspectDesign(stock.design)
+  report = inspectDesign(stock.design,firstLight.massCapKg)
   const choice = selection()
   const ghost = tool.value==='place' ? pose(choice,catalog.get(choice.catalogId)!).cells : []
   const lanes = new Map(stock.design.routes.flatMap(r => r.path.slice(1,-1).map(c => [key(c),r.id] as const)))
@@ -191,7 +196,7 @@ board.onkeydown=e=>{
   } else if (e.key.toLowerCase()==='r') rotate()
 }
 function cancel() {path=[];message='Placement canceled';render()}
-main.onkeydown=e=>{if(e.key==='Escape')cancel()}
+byId('assembly').onkeydown=e=>{if(e.key==='Escape')cancel()}
 byId('drag').ondragstart=e=>{tool.value='place';path=[];e.dataTransfer?.setData('text/plain','part');render()}
 byId('cancel').onclick=cancel
 byId('turn').onclick=rotate
@@ -200,4 +205,14 @@ tool.onchange=link.onchange=()=>{path=[];message='';render()}
 hardware.onchange=()=>{
   const owned=[...editor.current.design.components,...editor.current.storedParts].find(p=>'owned:'+p.instanceId===hardware.value)
   rotation=owned?.rotationDeg ?? 0;tool.value='place';path=[];message='';render()}
+byId('review').onclick=()=>{
+  try {
+    if (path.length) throw new Error('Finish or cancel the draft route before deployment')
+    reviewFlight(byId('assembly'),editor.current)
+  } catch (error) {
+    message=error instanceof Error ? error.message : 'Preflight failed'
+    render()
+  }
+}
+routeList()
 render()
